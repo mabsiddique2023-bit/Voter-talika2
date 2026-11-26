@@ -18,9 +18,17 @@ jobs:
           mkdir -p app/src/main/java/com/voterlist/app
           mkdir -p app/src/main/assets
           
-          # Move app level build.gradle into app/ if root build.gradle is missing plugin block
           if [ -f "build.gradle" ]; then
             cp build.gradle app/build.gradle
+            cat << 'EOF' >> app/build.gradle
+
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "1.8"
+              }
+          }
+          EOF
+
             cat << 'EOF' > build.gradle
           plugins {
               id 'com.android.application' version '8.2.2' apply false
